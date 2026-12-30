@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>フランス語学習 到達目標シミュレーター（2030年9月 グランゼコール入学）</title>
+  <meta name="description" content="2029年12月スタート（フランス語ゼロ・英語C1前提）から2030年9月フランス・グランゼコール入学までの国内学習＋現地語学学校のCEFR到達目標シミュレーター。" />
+  <meta property="og:title" content="フランス語学習 到達目標シミュレーター" />
+  <meta property="og:description" content="1日の国内学習時間・語学学校の期間や授業時間を変えて、語学学校入学時・大学入学時のCEFR到達目標を比較できます。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f6f7fb;
+      --card: #ffffff;
+      --card-border: #e5e7eb;
+      --border: #d5d9e2;
+      --foreground: #111827;
+      --muted-foreground: #525d70;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --radius-lg: 0.75rem;
+      --radius-md: 0.5rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #0f141e;
+        --card: #171e2c;
+        --card-border: #253045;
+        --border: #2d3a52;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #60a5fa;
+        --primary-foreground: #0b1220;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #60a5fa;
+        --chart-2: #2dd4bf;
+        --chart-3: #fbbf24;
+        --chart-4: #a78bfa;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0f141e;
+      --card: #171e2c;
+      --card-border: #253045;
+      --border: #2d3a52;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1220;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 28px 24px 48px;
+      }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .timeline-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    @media (min-width: 640px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    /* Presets */
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      margin-bottom: 8px;
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .presets-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .presets-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .preset-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--foreground);
+    }
+
+    .preset-btn[data-active="true"] {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+      color: var(--foreground);
+    }
+
+    .preset-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .preset-desc {
+      font-size: 12px;
+      margin-top: 2px;
+      color: var(--muted-foreground);
+    }
+
+    /* Main 2-column grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-highlight {
+      border: 2px solid var(--primary);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-pill {
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
+
+    .badge-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    /* Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .control-label {
+      font-weight: 600;
+    }
+
+    .control-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .scale-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    /* Modern range slider with WebKit & Firefox parity and progressive fallback */
+    input[type="range"].sim-slider {
+      --slider-track-size: 0.45rem;
+      --slider-thumb-size: 1.15rem;
+      --slider-track-radius: 999px;
+      --slider-thumb-radius: 50%;
+      --slider-track-color: var(--border);
+      --slider-fill-color: var(--primary);
+      --slider-thumb-color: var(--primary);
+      --attr-min: attr(min type(<number>), 0);
+      --attr-max: attr(max type(<number>), 100);
+      --control-value: attr(value type(<number>), 50);
+      --slider-progress: calc(
+        progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%
+      );
+
+      appearance: none;
+      -webkit-appearance: none;
+      inline-size: 100%;
+      block-size: 2rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    @supports not (opacity: progress(1, 0, 100)) {
+      input[type="range"].sim-slider {
+        --slider-progress: calc(
+          (var(--control-value) - var(--attr-min)) /
+          (var(--attr-max) - var(--attr-min)) * 100%
+        );
+      }
+    }
+
+    input[type="range"].sim-slider::-webkit-slider-runnable-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: linear-gradient(
+        to right,
+        var(--slider-fill-color) var(--slider-progress),
+        var(--slider-track-color) var(--slider-progress)
+      );
+    }
+
+    input[type="range"].sim-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+      border: 2px solid var(--card);
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"].sim-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    input[type="range"].sim-slider::-moz-range-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-track-color);
+    }
+
+    input[type="range"].sim-slider::-moz-range-progress {
+      block-size: var(--slider-track-size);
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-fill-color);
+    }
+
+    input[type="range"].sim-slider::-moz-range-thumb {
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      border: 2px solid var(--card);
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+
+    input[type="range"].sim-slider:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    input[type="checkbox"].sim-check {
+      accent-color: var(--primary);
+      inline-size: 1rem;
+      block-size: 1rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .seg-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .seg-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .seg-grid-3-stack {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .seg-btn {
+      padding: 7px 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted-foreground);
+      font-size: 12px;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--foreground);
+      border-color: var(--primary);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .seg-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .seg-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
+    .divider-top {
+      padding-top: 12px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    /* Milestone Cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-cefr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-cefr-primary {
+      color: var(--primary);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .kpi-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+      font-size: 12px;
+    }
+
+    .stat-label {
+      color: var(--muted-foreground);
+    }
+
+    .stat-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .muted-text {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.55;
+    }
+
+    /* Chart */
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 3px;
+      border-radius: 99px;
+    }
+
+    .chart-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .chart-inner {
+      min-width: 520px;
+    }
+
+    /* Sub-panels */
+    .sub-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--background);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tip-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--background);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Details */
+    details.card {
+      gap: 0;
+      padding: 12px 16px;
+    }
+
+    details summary {
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    details .details-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--card-border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      line-height: 1.6;
+    }
+
+    details .details-body p {
+      margin: 0;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <div class="timeline-pills">
+          <span class="pill">2029年12月 開始</span>
+          <span>→</span>
+          <span class="pill">2030年3月 高校卒業</span>
+          <span>→</span>
+          <span class="pill">2030年9月 入学（全9ヶ月）</span>
+        </div>
+        <h1>フランス語学習 到達目標シミュレーター</h1>
+        <p class="subtitle">
+          IBDP終了後（フランス語ゼロ・英語C1前提）からグランゼコール入学までの国内学習＋現地語学学校プランを比較できます。
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="share-btn" type="button" class="btn btn-primary">この条件のURLをコピー</button>
+        <button id="theme-btn" type="button" class="btn" aria-label="テーマ切替">テーマ切替</button>
+        <button id="reset-btn" type="button" class="btn">初期条件に戻す</button>
+      </div>
+    </header>
+
+    <!-- Presets -->
+    <section aria-label="モデルケースのプリセット">
+      <div class="section-label">モデルケースをワンクリックで比較</div>
+      <div id="preset-bar" class="presets-grid">
+        <button type="button" class="preset-btn" data-preset="baseline" data-active="true">
+          <div class="preset-title">① ご相談ベース（2ヶ月）</div>
+          <div class="preset-desc">国内2h/日・語学学校2ヶ月</div>
+        </button>
+        <button type="button" class="preset-btn" data-preset="threeMonths" data-active="false">
+          <div class="preset-title">② 語学学校3ヶ月</div>
+          <div class="preset-desc">国内2h/日・語学学校3ヶ月</div>
+        </button>
+        <button type="button" class="preset-btn" data-preset="postGradBoost" data-active="false">
+          <div class="preset-title">③ 卒業後ブースト</div>
+          <div class="preset-desc">卒業前2h→4月〜4h・学校3ヶ月</div>
+        </button>
+        <button type="button" class="preset-btn" data-preset="selfStudyOnly" data-active="false">
+          <div class="preset-title">④ 国内独学のみ比較</div>
+          <div class="preset-desc">講師なし2h/日・語学学校2ヶ月</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main 2-column Grid -->
+    <div class="main-grid">
+
+      <!-- Left Column: Controls -->
+      <aside class="stack">
+
+        <!-- Japan Study Card -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">1. 国内学習の設定（日本）</h2>
+            <span id="japan-period-badge" class="badge">7ヶ月（212日）</span>
+          </div>
+
+          <!-- Pre-grad hours -->
+          <div class="control-group">
+            <div class="control-row">
+              <label for="pre-grad-hours" class="control-label">高校卒業前（12月〜3月 / 4ヶ月）</label>
+              <span id="pre-grad-hours-val" class="control-value">2.0 時間 / 日</span>
+            </div>
+            <input id="pre-grad-hours" type="range" min="0.5" max="6" step="0.5" value="2" class="sim-slider" />
+            <div class="scale-ticks">
+              <span>0.5h</span><span>2h</span><span>4h</span><span>6h</span>
+            </div>
+          </div>
+
+          <!-- Post-grad hours -->
+          <div class="control-group">
+            <div class="control-row">
+              <label for="post-grad-hours" class="control-label">
+                高校卒業後（<span id="post-grad-range-label">4月〜6月 / 3ヶ月</span>）
+              </label>
+              <span id="post-grad-hours-val" class="control-value">2.0 時間 / 日</span>
+            </div>
+            <input id="post-grad-hours" type="range" min="0.5" max="8" step="0.5" value="2" class="sim-slider" />
+            <div class="scale-ticks">
+              <span>0.5h</span><span>2h</span><span>5h</span><span>8h</span>
+            </div>
+            <label class="check-label" style="color: var(--muted-foreground); margin-top: 2px;">
+              <input id="sync-hours" type="checkbox" class="sim-check" />
+              <span>卒業前・卒業後の1日学習時間を連動させる</span>
+            </label>
+          </div>
+
+          <!-- Days per week -->
+          <div class="control-group">
+            <div class="control-row">
+              <span class="control-label">国内の学習ペース（週日数）</span>
+              <span id="weekly-japan-hours" class="kpi-sub" style="font-family: ui-monospace, monospace;">平均 14.0h / 週</span>
+            </div>
+            <div class="seg-grid-3" role="group" aria-label="週の学習日数">
+              <button type="button" class="seg-btn" data-group="daysPerWeek" data-value="5" aria-pressed="false">週5日</button>
+              <button type="button" class="seg-btn" data-group="daysPerWeek" data-value="6" aria-pressed="false">週6日</button>
+              <button type="button" class="seg-btn" data-group="daysPerWeek" data-value="7" aria-pressed="true">毎日（週7日）</button>
+            </div>
+          </div>
+
+          <!-- Study style -->
+          <div class="control-group">
+            <div class="control-label" style="font-size: 12px;">国内の学習スタイル</div>
+            <div class="seg-grid-3 seg-grid-3-stack" role="group" aria-label="国内の学習スタイル">
+              <button type="button" class="seg-btn" data-group="studyStyle" data-value="self" aria-pressed="false">
+                独学中心<span class="seg-sub">参考書・アプリ</span>
+              </button>
+              <button type="button" class="seg-btn" data-group="studyStyle" data-value="online" aria-pressed="true">
+                オンライン併用<span class="seg-sub">独学＋会話週2〜3</span>
+              </button>
+              <button type="button" class="seg-btn" data-group="studyStyle" data-value="school" aria-pressed="false">
+                語学教室併用<span class="seg-sub">日仏学院等</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- France Language School Card -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">2. フランス語学学校の設定（現地）</h2>
+            <span id="france-period-badge" class="badge">7月〜8月（2.0ヶ月）</span>
+          </div>
+
+          <!-- Duration -->
+          <div class="control-group">
+            <div class="control-row">
+              <label for="school-months" class="control-label">語学学校の通学期間</label>
+              <span id="school-months-val" class="control-value">2.0 ヶ月（約9週）</span>
+            </div>
+            <input id="school-months" type="range" min="0" max="4" step="0.5" value="2" class="sim-slider" />
+            <div class="scale-ticks">
+              <span>なし</span><span>1ヶ月</span><span>2ヶ月</span><span>3ヶ月</span><span>4ヶ月</span>
+            </div>
+          </div>
+
+          <div id="school-sub-controls" class="stack" style="gap: 14px;">
+            <!-- Class intensity -->
+            <div class="control-group">
+              <div class="control-label" style="font-size: 12px;">語学学校の授業時間（週あたり）</div>
+              <div class="seg-grid-3" role="group" aria-label="語学学校の授業時間">
+                <button type="button" class="seg-btn" data-group="classHours" data-value="15" aria-pressed="false">15h/週<span class="seg-sub">標準</span></button>
+                <button type="button" class="seg-btn" data-group="classHours" data-value="20" aria-pressed="true">20h/週<span class="seg-sub">集中・一般的</span></button>
+                <button type="button" class="seg-btn" data-group="classHours" data-value="25" aria-pressed="false">25h/週<span class="seg-sub">超集中</span></button>
+              </div>
+            </div>
+
+            <!-- Self study in France -->
+            <div class="control-group">
+              <div class="control-row">
+                <label for="abroad-self-hours" class="control-label">現地での予習・復習時間</label>
+                <span id="abroad-self-hours-val" class="control-value">1.5 時間 / 日</span>
+              </div>
+              <input id="abroad-self-hours" type="range" min="0.5" max="3.5" step="0.5" value="1.5" class="sim-slider" />
+              <div class="scale-ticks">
+                <span>0.5h</span><span>1.5h</span><span>2.5h</span><span>3.5h</span>
+              </div>
+            </div>
+
+            <!-- Housing / Immersion -->
+            <div class="control-group">
+              <div class="control-label" style="font-size: 12px;">滞在環境（生活でのフランス語接触）</div>
+              <div class="seg-grid-2" role="group" aria-label="滞在環境">
+                <button type="button" class="seg-btn" data-group="housing" data-value="homestay" aria-pressed="true">ホームステイ / 仏語寮</button>
+                <button type="button" class="seg-btn" data-group="housing" data-value="independent" aria-pressed="false">単身アパート / 国際寮</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- English C1 Boost toggle -->
+          <div class="divider-top">
+            <label class="check-label">
+              <input id="english-c1" type="checkbox" checked class="sim-check" />
+              <span>
+                <strong style="display: block;">英語C1・IBDPアドバンテージを反映</strong>
+                <span style="display: block; color: var(--muted-foreground); margin-top: 2px;">
+                  英語との共通語彙（特に学術語）と高い読解力により、読解・筆記を中心に約10〜25%の習得効率向上を見込みます。
+                </span>
+              </span>
+            </label>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Column: Results & Visuals -->
+      <main class="stack">
+
+        <!-- Milestone Cards -->
+        <section class="two-col" aria-label="到達レベル予測">
+          <!-- Milestone 1 -->
+          <div class="card" style="gap: 10px;">
+            <div class="control-row">
+              <span id="m1-title" style="font-weight: 700; color: var(--muted-foreground);">語学学校 入学時（2030年7月）</span>
+              <span id="m1-badge" class="badge badge-pill">A2 後半</span>
+            </div>
+            <div class="kpi-value-row">
+              <div id="m1-cefr" class="kpi-cefr">A2+</div>
+              <div id="m1-sub" class="kpi-sub">B1まであと約80h相当</div>
+            </div>
+            <div class="kpi-stats">
+              <div>
+                <div class="stat-label">国内累計学習</div>
+                <div id="m1-raw" class="stat-num">424 時間</div>
+              </div>
+              <div>
+                <div class="stat-label">実効換算（CEFR）</div>
+                <div id="m1-eff" class="stat-num">469 時間</div>
+              </div>
+            </div>
+            <p id="m1-desc" class="muted-text"></p>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div class="card card-highlight" style="gap: 10px;">
+            <div class="control-row">
+              <span style="font-weight: 700;">グランゼコール 入学時（2030年9月）</span>
+              <span id="m2-badge" class="badge badge-pill badge-primary">B1 後半</span>
+            </div>
+            <div class="kpi-value-row">
+              <div id="m2-cefr" class="kpi-cefr kpi-cefr-primary">B1+</div>
+              <div id="m2-sub" class="kpi-sub">B2まであと約90h相当</div>
+            </div>
+            <div class="kpi-stats">
+              <div>
+                <div class="stat-label">総学習時間（国内+現地）</div>
+                <div id="m2-raw" class="stat-num">694 時間</div>
+              </div>
+              <div>
+                <div class="stat-label">実効換算（CEFR）</div>
+                <div id="m2-eff" class="stat-num">812 時間</div>
+              </div>
+            </div>
+            <p id="m2-desc" class="muted-text"></p>
+          </div>
+        </section>
+
+        <!-- Trajectory Chart -->
+        <section class="card">
+          <div class="card-header" style="border-bottom: 0; padding-bottom: 0;">
+            <div>
+              <h2 class="card-title">月別 CEFR 到達カーブ（2029年12月〜2030年9月）</h2>
+              <p class="muted-text" style="margin-top: 2px;">総合レベル（実線）と、英語C1で先行しやすい読解・現地で伸びる会話の推移</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item">
+                <span class="legend-swatch" style="background: var(--primary);"></span>総合
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background: var(--chart-2); height: 2px;"></span>読解
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background: var(--chart-3); height: 2px;"></span>会話
+              </span>
+            </div>
+          </div>
+          <div class="chart-scroll">
+            <div id="chart-container" class="chart-inner"></div>
+          </div>
+        </section>
+
+        <!-- 4 Skills Breakdown -->
+        <section class="card">
+          <div class="card-header" style="border-bottom: 0; padding-bottom: 0;">
+            <h2 class="card-title">大学入学時点（2030年9月）の4技能バランス予測</h2>
+            <span class="kpi-sub">DELF/DALF 4技能基準</span>
+          </div>
+          <div id="skills-grid" class="two-col"></div>
+        </section>
+
+        <!-- Grande Ecole Track Assessment + B2 Reverse Calculator -->
+        <section class="card">
+          <h2 class="card-title">グランゼコール進学・生活の適合度とアドバイス</h2>
+          <div class="two-col">
+            <div class="sub-box">
+              <div class="control-row">
+                <span style="font-weight: 700;">英語トラック（英語授業）の場合</span>
+                <span id="track-en-status" class="status-pill"></span>
+              </div>
+              <p id="track-en-text" class="muted-text"></p>
+            </div>
+            <div class="sub-box">
+              <div class="control-row">
+                <span style="font-weight: 700;">フランス語トラック（仏語授業）の場合</span>
+                <span id="track-fr-status" class="status-pill"></span>
+              </div>
+              <p id="track-fr-text" class="muted-text"></p>
+            </div>
+          </div>
+          <div id="b2-tip-box" class="tip-box"></div>
+        </section>
+
+        <!-- Phase Roadmap -->
+        <section class="card">
+          <h2 class="card-title">フェーズ別おすすめ学習プラン＆資格目安</h2>
+          <div id="roadmap-list" class="stack" style="gap: 10px;"></div>
+        </section>
+
+        <!-- Model Assumptions Details -->
+        <details class="card">
+          <summary>シミュレーションの算出根拠・CEFR時間基準について</summary>
+          <div class="details-body">
+            <p>
+              <strong>CEFR到達の目安時間：</strong>Campus France / Alliance Française の公式授業時間目安（A1: 80–100h, A2: 180–200h, B1: 350–400h, B2: 550–650h, C1: 800–950h）に予復習分を含めた<strong>総学習時間ベース</strong>（A1: 130h / A2: 280h / B1: 550h / B2: 900h / C1: 1,350h）を基準にモデル化しています。
+            </p>
+            <p>
+              <strong>英語C1の転移効果：</strong>フランス語と英語は学術・抽象語彙を中心に共通語彙が非常に多いため、読解・筆記は日本語のみ話者より大きく効率化されます（読解+26%、筆記+12%想定）。一方、フランス語特有の音韻（鼻母音・リエゾン等）や発話運用は別訓練が必要なため、聴解+5%、会話+3%と控えめに見積もっています。
+            </p>
+            <p>
+              <strong>個人差について：</strong>語学到達には教材選択・発音基礎の定着・現地での積極的な発話量によって±0.3〜0.5レベル程度の個人差が生じます。本ツールは学習配分を検討するための計画目安としてご活用ください。
+            </p>
+          </div>
+        </details>
+
+      </main>
+    </div>
+
+    <footer class="footer">
+      フランス語学習 到達目標シミュレーター — 条件を動かすとURLから同じ設定を共有できます
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const MONTH_DAYS = [31, 31, 28, 31, 30, 31, 30, 31, 31];
+      const MONTH_LABELS = [
+        '29/12', '30/1', '30/2', '30/3', '30/4', '30/5', '30/6', '30/7', '30/8', '30/9'
+      ];
+      const TOTAL_DAYS = MONTH_DAYS.reduce((a, b) => a + b, 0); // 274
+      const PRE_GRAD_DAYS = 31 + 31 + 28 + 31; // 121 days (Dec-Mar)
+
+      const CEFR_LEVELS = [
+        { code: 'A0', min: 0,    max: 130,  name: '入門' },
+        { code: 'A1', min: 130,  max: 280,  name: '初級前半' },
+        { code: 'A2', min: 280,  max: 550,  name: '初級後半' },
+        { code: 'B1', min: 550,  max: 900,  name: '中級（自立）' },
+        { code: 'B2', min: 900,  max: 1350, name: '中上級（大学授業）' },
+        { code: 'C1', min: 1350, max: 1850, name: '上級' },
+        { code: 'C2', min: 1850, max: 2400, name: '最上級' }
+      ];
+
+      const JAPAN_STYLE_FACTORS = {
+        self:   [1.00, 0.85, 0.82, 0.65],
+        online: [1.02, 0.98, 1.00, 0.96],
+        school: [1.06, 1.04, 1.06, 1.04]
+      };
+
+      const CLASS_SKILL_FACTORS = [1.10, 1.08, 1.18, 1.18];
+      const ABROAD_SELF_FACTORS = [0.95, 0.92, 0.90, 0.85];
+
+      const HOUSING_BONUS = {
+        homestay:    [0.15, 0.05, 0.65, 0.65],
+        independent: [0.10, 0.05, 0.30, 0.25]
+      };
+
+      const C1_FACTORS = [1.26, 1.12, 1.05, 1.03];
+
+      const PRESETS = {
+        baseline: {
+          preGradHours: 2.0,
+          postGradHours: 2.0,
+          syncHours: false,
+          daysPerWeek: 7,
+          studyStyle: 'online',
+          schoolMonths: 2.0,
+          classHours: 20,
+          abroadSelfHours: 1.5,
+          housing: 'homestay',
+          englishC1: true
+        },
+        threeMonths: {
+          preGradHours: 2.0,
+          postGradHours: 2.0,
+          syncHours: false,
+          daysPerWeek: 7,
+          studyStyle: 'online',
+          schoolMonths: 3.0,
+          classHours: 20,
+          abroadSelfHours: 1.5,
+          housing: 'homestay',
+          englishC1: true
+        },
+        postGradBoost: {
+          preGradHours: 2.0,
+          postGradHours: 4.0,
+          syncHours: false,
+          daysPerWeek: 7,
+          studyStyle: 'online',
+          schoolMonths: 3.0,
+          classHours: 20,
+          abroadSelfHours: 1.5,
+          housing: 'homestay',
+          englishC1: true
+        },
+        selfStudyOnly: {
+          preGradHours: 2.0,
+          postGradHours: 2.0,
+          syncHours: false,
+          daysPerWeek: 7,
+          studyStyle: 'self',
+          schoolMonths: 2.0,
+          classHours: 20,
+          abroadSelfHours: 1.5,
+          housing: 'homestay',
+          englishC1: true
+        }
+      };
+
+      function clamp(val, min, max, fallback) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function loadStateFromURL() {
+        const params = new URLSearchParams(window.location.search);
+        if (!params.has('pre') && !params.has('school')) {
+          return { state: { ...PRESETS.baseline }, fromURL: false };
+        }
+        const style = params.get('style');
+        const house = params.get('house');
+        const cls = Number(params.get('cls'));
+        const days = Number(params.get('days'));
+        return {
+          fromURL: true,
+          state: {
+            preGradHours: clamp(params.get('pre'), 0.5, 6, 2.0),
+            postGradHours: clamp(params.get('post'), 0.5, 8, 2.0),
+            syncHours: false,
+            daysPerWeek: [5, 6, 7].includes(days) ? days : 7,
+            studyStyle: ['self', 'online', 'school'].includes(style) ? style : 'online',
+            schoolMonths: clamp(params.get('school'), 0, 4, 2.0),
+            classHours: [15, 20, 25].includes(cls) ? cls : 20,
+            abroadSelfHours: clamp(params.get('self'), 0.5, 3.5, 1.5),
+            housing: ['homestay', 'independent'].includes(house) ? house : 'homestay',
+            englishC1: params.get('c1') !== '0'
+          }
+        };
+      }
+
+      function buildShareURL(cfg) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('pre', cfg.preGradHours);
+        url.searchParams.set('post', cfg.postGradHours);
+        url.searchParams.set('days', cfg.daysPerWeek);
+        url.searchParams.set('style', cfg.studyStyle);
+        url.searchParams.set('school', cfg.schoolMonths);
+        url.searchParams.set('cls', cfg.classHours);
+        url.searchParams.set('self', cfg.abroadSelfHours);
+        url.searchParams.set('house', cfg.housing);
+        url.searchParams.set('c1', cfg.englishC1 ? '1' : '0');
+        return url.toString();
+      }
+
+      const initial = loadStateFromURL();
+      let state = initial.state;
+
+      const el = {
+        preGradHours: document.getElementById('pre-grad-hours'),
+        preGradHoursVal: document.getElementById('pre-grad-hours-val'),
+        postGradHours: document.getElementById('post-grad-hours'),
+        postGradHoursVal: document.getElementById('post-grad-hours-val'),
+        postGradRangeLabel: document.getElementById('post-grad-range-label'),
+        syncHours: document.getElementById('sync-hours'),
+        weeklyJapanHours: document.getElementById('weekly-japan-hours'),
+        japanPeriodBadge: document.getElementById('japan-period-badge'),
+        francePeriodBadge: document.getElementById('france-period-badge'),
+        schoolMonths: document.getElementById('school-months'),
+        schoolMonthsVal: document.getElementById('school-months-val'),
+        schoolSubControls: document.getElementById('school-sub-controls'),
+        abroadSelfHours: document.getElementById('abroad-self-hours'),
+        abroadSelfHoursVal: document.getElementById('abroad-self-hours-val'),
+        englishC1: document.getElementById('english-c1'),
+        shareBtn: document.getElementById('share-btn'),
+        themeBtn: document.getElementById('theme-btn'),
+        resetBtn: document.getElementById('reset-btn'),
+        m1Title: document.getElementById('m1-title'),
+        m1Badge: document.getElementById('m1-badge'),
+        m1Cefr: document.getElementById('m1-cefr'),
+        m1Sub: document.getElementById('m1-sub'),
+        m1Raw: document.getElementById('m1-raw'),
+        m1Eff: document.getElementById('m1-eff'),
+        m1Desc: document.getElementById('m1-desc'),
+        m2Badge: document.getElementById('m2-badge'),
+        m2Cefr: document.getElementById('m2-cefr'),
+        m2Sub: document.getElementById('m2-sub'),
+        m2Raw: document.getElementById('m2-raw'),
+        m2Eff: document.getElementById('m2-eff'),
+        m2Desc: document.getElementById('m2-desc'),
+        chartContainer: document.getElementById('chart-container'),
+        skillsGrid: document.getElementById('skills-grid'),
+        trackEnStatus: document.getElementById('track-en-status'),
+        trackEnText: document.getElementById('track-en-text'),
+        trackFrStatus: document.getElementById('track-fr-status'),
+        trackFrText: document.getElementById('track-fr-text'),
+        b2TipBox: document.getElementById('b2-tip-box'),
+        roadmapList: document.getElementById('roadmap-list')
+      };
+
+      function syncSliderCSS(slider) {
+        slider.style.setProperty('--attr-min', slider.min || 0);
+        slider.style.setProperty('--attr-max', slider.max || 100);
+        slider.style.setProperty('--control-value', slider.value);
+      }
+
+      function hoursToCefrScore(h) {
+        if (h <= 0) return 0;
+        for (let i = 0; i < CEFR_LEVELS.length; i++) {
+          const lvl = CEFR_LEVELS[i];
+          if (h < lvl.max) {
+            return i + (h - lvl.min) / (lvl.max - lvl.min);
+          }
+        }
+        return 6.0;
+      }
+
+      function describeCefr(h) {
+        let idx = 0;
+        for (let i = 0; i < CEFR_LEVELS.length; i++) {
+          if (h >= CEFR_LEVELS[i].min) idx = i;
+        }
+        const curr = CEFR_LEVELS[idx];
+        const next = CEFR_LEVELS[idx + 1];
+        const frac = next ? (h - curr.min) / (curr.max - curr.min) : 0.5;
+
+        let shortCode = curr.code;
+        let stageLabel = '';
+        if (idx === 0) {
+          stageLabel = frac > 0.65 ? 'A1直前' : '入門';
+          shortCode = frac > 0.65 ? 'A1手前' : '入門';
+        } else {
+          if (frac < 0.35) {
+            stageLabel = `${curr.code} 前半`;
+            shortCode = curr.code;
+          } else if (frac < 0.72) {
+            stageLabel = `${curr.code} 中盤`;
+            shortCode = curr.code;
+          } else {
+            stageLabel = `${curr.code} 後半`;
+            shortCode = `${curr.code}+`;
+          }
+        }
+
+        const toNext = next ? Math.max(0, Math.round(next.min - h)) : 0;
+        const nextText = next
+          ? `${next.code}到達まであと約 ${toNext}h 相当`
+          : '最上級レベル到達';
+
+        const descMap = {
+          A0: '挨拶や基本フレーズ・発音ルールの習得段階です。',
+          A1: '簡単な自己紹介や買い物など、定型的な日常表現ができる初級段階です。',
+          A2: '日常のやり取りや簡単な手続きをこなし、語学学校の初中級〜中級準備クラスに入れる水準です。',
+          B1: '日常生活はほぼ自立。身近な話題の議論や、生活手続き（住居・銀行等）をフランス語で対応できます。',
+          B2: '大学・グランゼコールのフランス語授業についていくための標準要件。抽象的な議論やレポート作成が可能です。',
+          C1: '専門分野の講義・ディスカッションを高い精度でこなせる上級レベルです。',
+          C2: 'ネイティブに近い高度な運用能力です。'
+        };
+
+        return {
+          code: curr.code,
+          shortCode,
+          stageLabel,
+          nextText,
+          toNext,
+          nextCode: next ? next.code : null,
+          desc: descMap[curr.code],
+          score: hoursToCefrScore(h)
+        };
+      }
+
+      function computeDepartureInfo(schoolMonths) {
+        if (schoolMonths <= 0) {
+          return {
+            langDays: 0,
+            japanDays: TOTAL_DAYS,
+            postGradJapanDays: TOTAL_DAYS - PRE_GRAD_DAYS,
+            departureDayIndex: TOTAL_DAYS,
+            departureLabel: '2030年9月（直入学）',
+            franceSpanText: '語学学校なし',
+            postGradRangeText: '4月〜8月 / 5ヶ月'
+          };
+        }
+
+        const fullMonths = Math.floor(schoolMonths);
+        const hasHalf = (schoolMonths - fullMonths) >= 0.4;
+        let langDays = 0;
+        let mIdx = 8;
+        for (let i = 0; i < fullMonths; i++) {
+          langDays += MONTH_DAYS[mIdx];
+          mIdx--;
+        }
+        if (hasHalf && mIdx >= 0) {
+          langDays += Math.round(MONTH_DAYS[mIdx] / 2);
+        }
+
+        const japanDays = TOTAL_DAYS - langDays;
+        const postGradJapanDays = Math.max(0, japanDays - PRE_GRAD_DAYS);
+
+        const startMonthNum = 9 - schoolMonths;
+        const baseMonth = Math.floor(startMonthNum);
+        const isMid = (startMonthNum - baseMonth) >= 0.4;
+        const departureLabel = isMid ? `2030年${baseMonth}月中旬` : `2030年${baseMonth}月初旬`;
+        const franceSpanText = isMid
+          ? `${baseMonth}月中旬〜8月末（${schoolMonths.toFixed(1)}ヶ月）`
+          : `${baseMonth}月〜8月（${schoolMonths.toFixed(1)}ヶ月）`;
+
+        const postGradMonths = (5 - schoolMonths);
+        let postGradRangeText = '';
+        if (postGradMonths <= 0.1) {
+          postGradRangeText = 'なし（卒業直後渡仏）';
+        } else {
+          const endMonth = isMid ? `${baseMonth}月中旬` : `${baseMonth - 1}月末`;
+          postGradRangeText = `4月〜${endMonth} / ${postGradMonths.toFixed(1).replace('.0', '')}ヶ月`;
+        }
+
+        return {
+          langDays,
+          japanDays,
+          postGradJapanDays,
+          departureDayIndex: japanDays,
+          departureLabel,
+          franceSpanText,
+          postGradRangeText
+        };
+      }
+
+      function simulate(cfg) {
+        const dep = computeDepartureInfo(cfg.schoolMonths);
+        const styleF = JAPAN_STYLE_FACTORS[cfg.studyStyle];
+        const housingF = HOUSING_BONUS[cfg.housing];
+        const c1F = cfg.englishC1 ? C1_FACTORS : [1, 1, 1, 1];
+        const weekRatio = cfg.daysPerWeek / 7;
+
+        let skills = [0, 0, 0, 0];
+        let rawHours = 0;
+
+        const monthBoundaries = [0];
+        let acc = 0;
+        for (const d of MONTH_DAYS) {
+          acc += d;
+          monthBoundaries.push(acc);
+        }
+
+        const monthlySeries = [{
+          monthIdx: 0, day: 0, overall: 0, read: 0, write: 0, listen: 0, speak: 0, raw: 0
+        }];
+
+        let atDeparture = null;
+
+        for (let day = 1; day <= TOTAL_DAYS; day++) {
+          const inFrance = cfg.schoolMonths > 0 && day > dep.departureDayIndex;
+          if (!inFrance) {
+            const daily = (day <= PRE_GRAD_DAYS ? cfg.preGradHours : cfg.postGradHours) * weekRatio;
+            rawHours += daily;
+            for (let s = 0; s < 4; s++) {
+              skills[s] += daily * styleF[s] * c1F[s];
+            }
+          } else {
+            const classDaily = cfg.classHours / 7;
+            const selfDaily = cfg.abroadSelfHours;
+            rawHours += classDaily + selfDaily;
+            for (let s = 0; s < 4; s++) {
+              const baseGain =
+                classDaily * CLASS_SKILL_FACTORS[s] +
+                selfDaily * ABROAD_SELF_FACTORS[s] +
+                housingF[s];
+              skills[s] += baseGain * c1F[s];
+            }
+          }
+
+          if (day === dep.departureDayIndex) {
+            const avg = (skills[0] + skills[1] + skills[2] + skills[3]) / 4;
+            atDeparture = { raw: rawHours, eff: avg, skills: [...skills] };
+          }
+
+          const boundaryIdx = monthBoundaries.indexOf(day);
+          if (boundaryIdx > 0) {
+            const avg = (skills[0] + skills[1] + skills[2] + skills[3]) / 4;
+            monthlySeries.push({
+              monthIdx: boundaryIdx,
+              day,
+              overall: avg,
+              read: skills[0],
+              write: skills[1],
+              listen: skills[2],
+              speak: skills[3],
+              raw: rawHours
+            });
+          }
+        }
+
+        const avgEnd = (skills[0] + skills[1] + skills[2] + skills[3]) / 4;
+        const atUniEntry = { raw: rawHours, eff: avgEnd, skills: [...skills] };
+        if (!atDeparture) atDeparture = { ...atUniEntry };
+
+        return { dep, atDeparture, atUniEntry, monthlySeries };
+      }
+
+      function renderChart(sim) {
+        const W = 600;
+        const H = 250;
+        const pad = { top: 20, right: 26, bottom: 32, left: 42 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const maxScore = 5.2;
+        const xScale = (day) => pad.left + (day / TOTAL_DAYS) * plotW;
+        const yScale = (score) => pad.top + plotH - (Math.min(maxScore, score) / maxScore) * plotH;
+
+        const cefrGuides = [
+          { label: 'A1', score: 1 },
+          { label: 'A2', score: 2 },
+          { label: 'B1', score: 3 },
+          { label: 'B2', score: 4 },
+          { label: 'C1', score: 5 }
+        ];
+
+        const makePath = (getter) =>
+          sim.monthlySeries
+            .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${xScale(pt.day).toFixed(1)} ${yScale(hoursToCefrScore(getter(pt))).toFixed(1)}`)
+            .join(' ');
+
+        const overallPath = makePath((p) => p.overall);
+        const readPath = makePath((p) => p.read);
+        const speakPath = makePath((p) => p.speak);
+
+        const lastPt = sim.monthlySeries[sim.monthlySeries.length - 1];
+        const areaPath = `${overallPath} L ${xScale(lastPt.day).toFixed(1)} ${yScale(0).toFixed(1)} L ${xScale(0).toFixed(1)} ${yScale(0).toFixed(1)} Z`;
+
+        const gradX = xScale(PRE_GRAD_DAYS);
+        const depX = xScale(sim.dep.departureDayIndex);
+        const hasSchool = state.schoolMonths > 0;
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="2029年12月から2030年9月までのCEFR到達推移グラフ">`;
+
+        if (hasSchool) {
+          svg += `<rect x="${depX.toFixed(1)}" y="${pad.top}" width="${(xScale(TOTAL_DAYS) - depX).toFixed(1)}" height="${plotH}" fill="var(--primary)" opacity="0.08" />`;
+        }
+
+        for (const g of cefrGuides) {
+          const y = yScale(g.score);
+          const isB2 = g.label === 'B2';
+          svg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="${isB2 ? 'var(--warning)' : 'var(--border)'}" stroke-width="${isB2 ? '1.3' : '1'}" stroke-dasharray="${isB2 ? '5 4' : '3 3'}" opacity="${isB2 ? '0.85' : '0.7'}" />`;
+          svg += `<text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="${isB2 ? '700' : '500'}" fill="${isB2 ? 'var(--warning)' : 'var(--muted-foreground)'}">${g.label}</text>`;
+        }
+
+        svg += `<line x1="${pad.left}" y1="${yScale(0).toFixed(1)}" x2="${W - pad.right}" y2="${yScale(0).toFixed(1)}" stroke="var(--border)" stroke-width="1" />`;
+
+        svg += `<line x1="${gradX.toFixed(1)}" y1="${pad.top}" x2="${gradX.toFixed(1)}" y2="${yScale(0).toFixed(1)}" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6" />`;
+        svg += `<text x="${(gradX + 4).toFixed(1)}" y="${pad.top + 12}" font-size="12" fill="var(--muted-foreground)">卒業</text>`;
+
+        if (hasSchool && Math.abs(depX - gradX) > 28) {
+          svg += `<line x1="${depX.toFixed(1)}" y1="${pad.top}" x2="${depX.toFixed(1)}" y2="${yScale(0).toFixed(1)}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3" />`;
+          svg += `<text x="${(depX + 4).toFixed(1)}" y="${pad.top + 12}" font-size="12" font-weight="600" fill="var(--primary)">渡仏</text>`;
+        }
+
+        svg += `<path d="${areaPath}" fill="var(--primary)" opacity="0.10" />`;
+        svg += `<path d="${readPath}" fill="none" stroke="var(--chart-2)" stroke-width="1.8" stroke-dasharray="5 3" opacity="0.85" />`;
+        svg += `<path d="${speakPath}" fill="none" stroke="var(--chart-3)" stroke-width="1.8" stroke-dasharray="2 3" opacity="0.85" />`;
+        svg += `<path d="${overallPath}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />`;
+
+        sim.monthlySeries.forEach((pt, i) => {
+          const cx = xScale(pt.day);
+          const cy = yScale(hoursToCefrScore(pt.overall));
+          const isEnd = i === sim.monthlySeries.length - 1;
+          svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isEnd ? 5 : 3}" fill="${isEnd ? 'var(--primary)' : 'var(--card)'}" stroke="var(--primary)" stroke-width="2" />`;
+          svg += `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${MONTH_LABELS[i]}</text>`;
+        });
+
+        if (hasSchool) {
+          const depY = yScale(hoursToCefrScore(sim.atDeparture.eff));
+          svg += `<circle cx="${depX.toFixed(1)}" cy="${depY.toFixed(1)}" r="4.5" fill="var(--card)" stroke="var(--primary)" stroke-width="2.5" />`;
+        }
+
+        svg += `</svg>`;
+        el.chartContainer.innerHTML = svg;
+      }
+
+      function renderSkills(atUniEntry) {
+        const meta = [
+          { name: '読解（Reading）', idx: 0, color: 'var(--chart-2)', note: state.englishC1 ? '英語C1の共通語彙が最も活きる領域' : '文法と語彙量に比例して伸びる領域' },
+          { name: '筆記（Writing）', idx: 1, color: 'var(--chart-1)', note: state.englishC1 ? 'IBDPの論理構成力が強みになる領域' : '綴り・活用・構成練習が鍵' },
+          { name: '聴解（Listening）', idx: 2, color: 'var(--chart-4)', note: '渡仏後の現地環境で大きく伸長' },
+          { name: '会話（Speaking）', idx: 3, color: 'var(--chart-3)', note: state.studyStyle === 'self' ? '国内独学のみだと遅れやすい領域' : 'オンライン＋現地実践でバランス維持' }
+        ];
+
+        el.skillsGrid.innerHTML = meta.map((m) => {
+          const val = atUniEntry.skills[m.idx];
+          const info = describeCefr(val);
+          const pct = Math.min(100, (info.score / 5) * 100);
+          return `
+            <div class="sub-box">
+              <div class="control-row">
+                <span class="control-label">${m.name}</span>
+                <span style="font-family: ui-monospace, monospace; font-weight: 700;">${info.stageLabel}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct.toFixed(1)}%; background-color:${m.color};"></div>
+              </div>
+              <div class="control-row" style="color: var(--muted-foreground);">
+                <span>${m.note}</span>
+                <span style="font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; flex-shrink: 0;">${Math.round(val)}h</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderTrackAdvice(sim) {
+        const uniEff = sim.atUniEntry.eff;
+        const uniInfo = describeCefr(uniEff);
+        const speakEff = sim.atUniEntry.skills[3];
+        const speakInfo = describeCefr(speakEff);
+
+        if (uniEff >= 550) {
+          el.trackEnStatus.textContent = '十分・快適';
+          el.trackEnStatus.style.backgroundColor = 'color-mix(in srgb, var(--success) 18%, transparent)';
+          el.trackEnStatus.style.color = 'var(--success)';
+          el.trackEnText.textContent =
+            uniEff >= 900
+              ? '英語授業での入学要件（英語C1）を満たした上で、フランス語もB2圏に到達。現地生活・友人づくり・フランス語必須のインターン応募でも大きな武器になります。'
+              : '英語授業の履修には問題なく、フランス語もB1以上に到達。銀行・住居・役所手続きや日常会話を自立してこなせる快適な水準です。';
+        } else if (uniEff >= 280) {
+          el.trackEnStatus.textContent = '生活基礎OK';
+          el.trackEnStatus.style.backgroundColor = 'color-mix(in srgb, var(--warning) 18%, transparent)';
+          el.trackEnStatus.style.color = 'var(--warning)';
+          el.trackEnText.textContent =
+            '英語授業の履修は問題ありませんが、フランス語はA2圏のため、契約や役所手続きでは英語や支援が必要になる場面が残ります。入学後も大学のFLE講座でB1を目指すと安心です。';
+        } else {
+          el.trackEnStatus.textContent = '基礎不足気味';
+          el.trackEnStatus.style.backgroundColor = 'color-mix(in srgb, var(--error) 18%, transparent)';
+          el.trackEnStatus.style.color = 'var(--error)';
+          el.trackEnText.textContent =
+            '入学前の学習量が少なめです。英語で生活できる場面も多いですが、せめてA2（国内1日1.5〜2時間継続）まで引き上げて渡仏すると現地生活の負担が大きく減ります。';
+        }
+
+        if (uniEff >= 900) {
+          el.trackFrStatus.textContent = 'B2到達圏';
+          el.trackFrStatus.style.backgroundColor = 'color-mix(in srgb, var(--success) 18%, transparent)';
+          el.trackFrStatus.style.color = 'var(--success)';
+          el.trackFrText.textContent =
+            '9月入学時点ではフランス語授業の標準要件（DELF B2）に到達するペースです。ただし、出願締切（通常2029年冬〜2030年春）にB2証明提出が必要な場合は間に合わないため、条件付き合格や提出期限を要確認です。';
+        } else if (uniEff >= 720) {
+          el.trackFrStatus.textContent = 'B2まであと一歩';
+          el.trackFrStatus.style.backgroundColor = 'color-mix(in srgb, var(--warning) 18%, transparent)';
+          el.trackFrStatus.style.color = 'var(--warning)';
+          el.trackFrText.textContent =
+            `9月時点で${uniInfo.stageLabel}（B2まであと約${Math.round(900 - uniEff)}h相当）。フランス語授業を志望する場合、卒業後（4月〜）の国内学習を1日3.5〜4時間に増やすか、語学学校を3ヶ月以上に延ばすとB2圏に入ります。`;
+        } else {
+          el.trackFrStatus.textContent = 'B2には不足';
+          el.trackFrStatus.style.backgroundColor = 'color-mix(in srgb, var(--error) 18%, transparent)';
+          el.trackFrStatus.style.color = 'var(--error)';
+          el.trackFrText.textContent =
+            `9月時点で${uniInfo.stageLabel}のため、フランス語のみで行われるグランゼコール授業（通常B2〜C1必須）には不足します。英語トラック進学か、半年〜1年の進学準備コース（DU FLE等）の検討が現実的です。`;
+        }
+
+        const gapToB2 = Math.round(900 - uniEff);
+        let tipHtml = '';
+        if (gapToB2 <= 0) {
+          tipHtml = `<strong>シミュレーション所見：</strong>現在のプランで大学入学時に <strong>${uniInfo.stageLabel}（実効 ${Math.round(uniEff)}h）</strong> に到達する見込みです。`;
+          if (speakInfo.score < 3.6 && state.studyStyle === 'self') {
+            tipHtml += ` なお、国内が独学中心のため会話（${speakInfo.stageLabel}）が読解より遅れやすい傾向があります。オンライン会話を週2回程度足すと4技能が均等に伸びます。`;
+          } else {
+            tipHtml += ` 4技能のバランスも良好で、2030年夏（7〜8月）に <strong>DELF B2</strong> 受験を狙える水準です。`;
+          }
+        } else {
+          const styleAvg = JAPAN_STYLE_FACTORS[state.studyStyle].reduce((a, b) => a + b, 0) / 4;
+          const c1Avg = state.englishC1 ? C1_FACTORS.reduce((a, b) => a + b, 0) / 4 : 1;
+          const effPerRawJapanHour = styleAvg * c1Avg;
+          const activeJapanDays = sim.dep.japanDays * (state.daysPerWeek / 7);
+          const extraDailyJapan = activeJapanDays > 0 ? (gapToB2 / effPerRawJapanHour) / activeJapanDays : 0;
+
+          const activePostGradDays = sim.dep.postGradJapanDays * (state.daysPerWeek / 7);
+          const extraPostGradOnly = activePostGradDays > 0 ? (gapToB2 / effPerRawJapanHour) / activePostGradDays : null;
+
+          tipHtml = `<strong>B2到達に向けた逆算ヒント：</strong>大学入学時にB2（900h相当）へ届かせるには、あと約 <strong>${gapToB2}時間相当</strong> の上積みが必要です。`;
+          if (state.schoolMonths < 3) {
+            tipHtml += ` 語学学校を <strong>3ヶ月</strong> に延ばすだけで約110〜140h相当の純増になります。`;
+          }
+          if (extraPostGradOnly !== null && extraPostGradOnly <= 4.5) {
+            tipHtml += ` あるいは、高校卒業後（4月〜渡仏前）の学習時間だけを <strong>+約${extraPostGradOnly.toFixed(1)}時間/日</strong> 増やす（計 ${(state.postGradHours + extraPostGradOnly).toFixed(1)}h/日）とB2ラインに到達します。`;
+          } else if (extraDailyJapan > 0 && extraDailyJapan <= 5) {
+            tipHtml += ` 国内期間全体で1日あたり <strong>+約${extraDailyJapan.toFixed(1)}時間</strong> 増やすか、語学学校期間の延長・オンライン会話併用をご検討ください。`;
+          }
+        }
+        el.b2TipBox.innerHTML = tipHtml;
+      }
+
+      function renderRoadmap(sim) {
+        const depInfo = describeCefr(sim.atDeparture.eff);
+        const uniInfo = describeCefr(sim.atUniEntry.eff);
+
+        const items = [
+          {
+            phase: 'Phase 1｜2029年12月〜2030年3月（高校卒業前・国内4ヶ月）',
+            target: `1日 ${state.preGradHours.toFixed(1)}h × 週${state.daysPerWeek}日`,
+            focus: '発音ルール（綴りと音の規則）＋基礎文法（直説法現在・複合過去・半過去・単純未来・代名詞）＋基本語彙1,500語。英語C1を活かし、英語解説の文法書（Grammaire Progressive 等）やAnkiを使うと効率的です。',
+            exam: '目標：3月末で A1完了〜A2入口'
+          },
+          {
+            phase: `Phase 2｜2030年4月〜渡仏前（高校卒業後・国内 / ${sim.dep.postGradRangeText}）`,
+            target: sim.dep.postGradJapanDays > 0 ? `1日 ${state.postGradHours.toFixed(1)}h × 週${state.daysPerWeek}日` : '卒業直後に渡仏',
+            focus: sim.dep.postGradJapanDays > 0
+              ? '条件法・接続法・関係代名詞など中級文法の総仕上げと、聴解（RFI Savoirs / InnerFrench）＋オンライン会話（italki等）で「耳と口」を慣らします。渡仏前にA2後半〜B1入口にいると語学学校のクラス分けが有利になります。'
+              : '卒業直後の渡仏となるため、3月までにA1後半〜A2基礎文法を一通り終えておくと現地授業の吸収率が大きく上がります。',
+            exam: `渡仏時予測：${depInfo.stageLabel}（春に DELF A2 / 仏検3〜準2級 目安）`
+          },
+          {
+            phase: `Phase 3｜${sim.dep.franceSpanText}（フランス現地語学学校）`,
+            target: state.schoolMonths > 0 ? `授業 ${state.classHours}h/週 ＋ 自習 ${state.abroadSelfHours.toFixed(1)}h/日` : '語学学校なし（国内継続）',
+            focus: state.schoolMonths > 0
+              ? '午前インテンシブ授業で4技能を総合演習しつつ、午後はカフェ・買い物・ホストファミリーとの会話で即時アウトプット。大学入学前の住居・銀行・生活立ち上げもこの期間に済ませられるのが大きな利点です。'
+              : '語学学校を経由しない場合は、直前2〜3ヶ月に国内で集中的にネイティブ会話と聴解（ニュース・講義音声）を強化してください。',
+            exam: `入学時予測：${uniInfo.stageLabel}（8月に DELF ${uniInfo.score >= 3.7 ? 'B2' : uniInfo.score >= 2.7 ? 'B1' : 'A2'} 受験目安）`
+          }
+        ];
+
+        el.roadmapList.innerHTML = items.map((it) => `
+          <div class="sub-box">
+            <div class="control-row" style="flex-wrap: wrap;">
+              <span class="control-label">${it.phase}</span>
+              <span class="control-value">${it.target}</span>
+            </div>
+            <p class="muted-text">${it.focus}</p>
+            <div style="font-size: 12px; font-weight: 600;">${it.exam}</div>
+          </div>
+        `).join('');
+      }
+
+      function updateUI() {
+        el.preGradHours.value = state.preGradHours;
+        el.postGradHours.value = state.postGradHours;
+        el.schoolMonths.value = state.schoolMonths;
+        el.abroadSelfHours.value = state.abroadSelfHours;
+        el.syncHours.checked = state.syncHours;
+        el.englishC1.checked = state.englishC1;
+
+        [el.preGradHours, el.postGradHours, el.schoolMonths, el.abroadSelfHours].forEach(syncSliderCSS);
+
+        el.preGradHoursVal.textContent = `${state.preGradHours.toFixed(1)} 時間 / 日`;
+        el.preGradHours.setAttribute('aria-valuetext', `${state.preGradHours.toFixed(1)}時間`);
+        el.postGradHoursVal.textContent = `${state.postGradHours.toFixed(1)} 時間 / 日`;
+        el.postGradHours.setAttribute('aria-valuetext', `${state.postGradHours.toFixed(1)}時間`);
+
+        const approxWeeks = Math.round(state.schoolMonths * 4.33);
+        el.schoolMonthsVal.textContent = state.schoolMonths === 0
+          ? '0 ヶ月（なし）'
+          : `${state.schoolMonths.toFixed(1)} ヶ月（約${approxWeeks}週）`;
+        el.schoolMonths.setAttribute('aria-valuetext', el.schoolMonthsVal.textContent);
+
+        el.abroadSelfHoursVal.textContent = `${state.abroadSelfHours.toFixed(1)} 時間 / 日`;
+        el.abroadSelfHours.setAttribute('aria-valuetext', `${state.abroadSelfHours.toFixed(1)}時間`);
+
+        el.schoolSubControls.style.opacity = state.schoolMonths > 0 ? '1' : '0.4';
+        el.schoolSubControls.style.pointerEvents = state.schoolMonths > 0 ? 'auto' : 'none';
+
+        document.querySelectorAll('.seg-btn').forEach((btn) => {
+          const group = btn.dataset.group;
+          const val = btn.dataset.value;
+          btn.setAttribute('aria-pressed', String(state[group]) === String(val) ? 'true' : 'false');
+        });
+
+        const sim = simulate(state);
+
+        const japanMonths = (9 - state.schoolMonths).toFixed(1).replace('.0', '');
+        el.japanPeriodBadge.textContent = `${japanMonths}ヶ月（${sim.dep.japanDays}日）`;
+        el.francePeriodBadge.textContent = sim.dep.franceSpanText;
+        el.postGradRangeLabel.textContent = sim.dep.postGradRangeText;
+
+        const avgJapanDaily =
+          sim.dep.japanDays > 0
+            ? ((PRE_GRAD_DAYS * state.preGradHours + sim.dep.postGradJapanDays * state.postGradHours) / sim.dep.japanDays)
+            : state.preGradHours;
+        el.weeklyJapanHours.textContent = `平均 ${(avgJapanDaily * state.daysPerWeek).toFixed(1)}h / 週`;
+
+        const m1 = describeCefr(sim.atDeparture.eff);
+        el.m1Title.textContent = state.schoolMonths > 0
+          ? `語学学校 入学時（${sim.dep.departureLabel}）`
+          : '渡仏前（2030年8月末）';
+        el.m1Badge.textContent = m1.stageLabel;
+        el.m1Cefr.textContent = m1.shortCode;
+        el.m1Sub.textContent = m1.nextText;
+        el.m1Raw.textContent = `${Math.round(sim.atDeparture.raw)} 時間`;
+        el.m1Eff.textContent = `${Math.round(sim.atDeparture.eff)} 時間`;
+        el.m1Desc.textContent = m1.desc;
+
+        const m2 = describeCefr(sim.atUniEntry.eff);
+        el.m2Badge.textContent = m2.stageLabel;
+        el.m2Cefr.textContent = m2.shortCode;
+        el.m2Sub.textContent = m2.nextText;
+        el.m2Raw.textContent = `${Math.round(sim.atUniEntry.raw)} 時間`;
+        el.m2Eff.textContent = `${Math.round(sim.atUniEntry.eff)} 時間`;
+        el.m2Desc.textContent = m2.desc;
+
+        renderChart(sim);
+        renderSkills(sim.atUniEntry);
+        renderTrackAdvice(sim);
+        renderRoadmap(sim);
+      }
+
+      function clearActivePreset() {
+        document.querySelectorAll('.preset-btn').forEach((b) => b.setAttribute('data-active', 'false'));
+      }
+
+      if (initial.fromURL) clearActivePreset();
+
+      el.preGradHours.addEventListener('input', (e) => {
+        clearActivePreset();
+        state.preGradHours = parseFloat(e.target.value);
+        if (state.syncHours) state.postGradHours = state.preGradHours;
+        updateUI();
+      });
+
+      el.postGradHours.addEventListener('input', (e) => {
+        clearActivePreset();
+        state.postGradHours = parseFloat(e.target.value);
+        if (state.syncHours) state.preGradHours = state.postGradHours;
+        updateUI();
+      });
+
+      el.syncHours.addEventListener('change', (e) => {
+        state.syncHours = e.target.checked;
+        if (state.syncHours) state.postGradHours = state.preGradHours;
+        updateUI();
+      });
+
+      el.schoolMonths.addEventListener('input', (e) => {
+        clearActivePreset();
+        state.schoolMonths = parseFloat(e.target.value);
+        updateUI();
+      });
+
+      el.abroadSelfHours.addEventListener('input', (e) => {
+        clearActivePreset();
+        state.abroadSelfHours = parseFloat(e.target.value);
+        updateUI();
+      });
+
+      el.englishC1.addEventListener('change', (e) => {
+        clearActivePreset();
+        state.englishC1 = e.target.checked;
+        updateUI();
+      });
+
+      document.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          clearActivePreset();
+          const group = btn.dataset.group;
+          const rawVal = btn.dataset.value;
+          state[group] = (group === 'daysPerWeek' || group === 'classHours') ? Number(rawVal) : rawVal;
+          updateUI();
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.preset;
+          if (!PRESETS[key]) return;
+          state = { ...PRESETS[key] };
+          document.querySelectorAll('.preset-btn').forEach((b) =>
+            b.setAttribute('data-active', b === btn ? 'true' : 'false')
+          );
+          updateUI();
+        });
+      });
+
+      el.resetBtn.addEventListener('click', () => {
+        state = { ...PRESETS.baseline };
+        document.querySelectorAll('.preset-btn').forEach((b) =>
+          b.setAttribute('data-active', b.dataset.preset === 'baseline' ? 'true' : 'false')
+        );
+        if (window.history && window.history.replaceState) {
+          const clean = window.location.pathname;
+          window.history.replaceState({}, '', clean);
+        }
+        updateUI();
+      });
+
+      // Share URL button
+      el.shareBtn.addEventListener('click', async () => {
+        const shareUrl = buildShareURL(state);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, '', shareUrl);
+        }
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          el.shareBtn.textContent = 'URLをコピーしました';
+        } catch {
+          el.shareBtn.textContent = 'URLを更新しました';
+        }
+        setTimeout(() => {
+          el.shareBtn.textContent = 'この条件のURLをコピー';
+        }, 2000);
+      });
+
+      // Light / Dark theme toggle
+      function getEffectiveTheme() {
+        const explicit = document.documentElement.getAttribute('data-theme');
+        if (explicit === 'dark' || explicit === 'light') return explicit;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function syncThemeBtn() {
+        const current = getEffectiveTheme();
+        el.themeBtn.textContent = current === 'dark' ? 'ライト表示' : 'ダーク表示';
+      }
+
+      el.themeBtn.addEventListener('click', () => {
+        const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        syncThemeBtn();
+      });
+
+      syncThemeBtn();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

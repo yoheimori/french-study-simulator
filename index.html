@@ -1195,6 +1195,9 @@
           <div class="chart-scroll">
             <div id="chart-container" class="chart-inner"></div>
           </div>
+          <p class="muted-text" style="font-size: 12px;">
+            ※ 縦線イベントは Campus France（DAP/Hors-DAP）およびグランゼコール一般日程の目安です（出願締切：1月中〜末／CF面接・卒業：3月末／合否・ビザ開始：5月中旬／国内DELF：6月初旬）。学校・出願枠により前後します。
+          </p>
         </section>
 
         <!-- 4 Skills Breakdown -->
@@ -1670,8 +1673,8 @@
 
       function renderChart(sim) {
         const W = 600;
-        const H = 250;
-        const pad = { top: 20, right: 26, bottom: 32, left: 42 };
+        const H = 282;
+        const pad = { top: 48, right: 26, bottom: 32, left: 42 };
         const plotW = W - pad.left - pad.right;
         const plotH = H - pad.top - pad.bottom;
 
@@ -1687,6 +1690,14 @@
           { label: 'C1', score: 5 }
         ];
 
+        // Fixed French university / Grande Ecole admission & DELF milestones (Dec 1, 2029 = day 0)
+        const fixedEvents = [
+          { day: 52,  label: '出願締切(1月)',   rowY: 14, color: 'var(--error)' },
+          { day: 121, label: '卒業・CF面接',    rowY: 33, color: 'var(--muted-foreground)' },
+          { day: 165, label: '合否・ビザ(5月)', rowY: 14, color: 'var(--chart-4)' },
+          { day: 188, label: '国内DELF(6月)',   rowY: 33, color: 'var(--chart-4)' }
+        ];
+
         const makePath = (getter) =>
           sim.monthlySeries
             .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${xScale(pt.day).toFixed(1)} ${yScale(hoursToCefrScore(getter(pt))).toFixed(1)}`)
@@ -1699,11 +1710,10 @@
         const lastPt = sim.monthlySeries[sim.monthlySeries.length - 1];
         const areaPath = `${overallPath} L ${xScale(lastPt.day).toFixed(1)} ${yScale(0).toFixed(1)} L ${xScale(0).toFixed(1)} ${yScale(0).toFixed(1)} Z`;
 
-        const gradX = xScale(PRE_GRAD_DAYS);
         const depX = xScale(sim.dep.departureDayIndex);
         const hasSchool = state.schoolMonths > 0;
 
-        let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="2029年12月から2030年9月までのCEFR到達推移グラフ">`;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="2029年12月から2030年9月までのCEFR到達推移と出願スケジュールグラフ">`;
 
         if (hasSchool) {
           svg += `<rect x="${depX.toFixed(1)}" y="${pad.top}" width="${(xScale(TOTAL_DAYS) - depX).toFixed(1)}" height="${plotH}" fill="var(--primary)" opacity="0.08" />`;
@@ -1718,12 +1728,23 @@
 
         svg += `<line x1="${pad.left}" y1="${yScale(0).toFixed(1)}" x2="${W - pad.right}" y2="${yScale(0).toFixed(1)}" stroke="var(--border)" stroke-width="1" />`;
 
-        svg += `<line x1="${gradX.toFixed(1)}" y1="${pad.top}" x2="${gradX.toFixed(1)}" y2="${yScale(0).toFixed(1)}" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6" />`;
-        svg += `<text x="${(gradX + 4).toFixed(1)}" y="${pad.top + 12}" font-size="12" fill="var(--muted-foreground)">卒業</text>`;
+        // Fixed admission / graduation / DELF vertical milestone lines
+        for (const ev of fixedEvents) {
+          const ex = xScale(ev.day);
+          svg += `<line x1="${ex.toFixed(1)}" y1="${ev.rowY + 4}" x2="${ex.toFixed(1)}" y2="${yScale(0).toFixed(1)}" stroke="${ev.color}" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.65" />`;
+          svg += `<circle cx="${ex.toFixed(1)}" cy="${pad.top}" r="2.5" fill="${ev.color}" opacity="0.85" />`;
+          svg += `<text x="${ex.toFixed(1)}" y="${ev.rowY}" text-anchor="middle" font-size="12" font-weight="600" fill="${ev.color}">${ev.label}</text>`;
+        }
 
-        if (hasSchool && Math.abs(depX - gradX) > 28) {
-          svg += `<line x1="${depX.toFixed(1)}" y1="${pad.top}" x2="${depX.toFixed(1)}" y2="${yScale(0).toFixed(1)}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3" />`;
-          svg += `<text x="${(depX + 4).toFixed(1)}" y="${pad.top + 12}" font-size="12" font-weight="600" fill="var(--primary)">渡仏</text>`;
+        // Dynamic departure / language school marker
+        if (hasSchool) {
+          svg += `<line x1="${depX.toFixed(1)}" y1="${pad.top}" x2="${depX.toFixed(1)}" y2="${yScale(0).toFixed(1)}" stroke="var(--primary)" stroke-width="1.6" stroke-dasharray="4 3" />`;
+          const spaceRight = xScale(TOTAL_DAYS) - depX;
+          if (spaceRight >= 78) {
+            svg += `<text x="${(depX + 5).toFixed(1)}" y="${pad.top + 16}" text-anchor="start" font-size="12" font-weight="700" fill="var(--primary)">渡仏・語学学校</text>`;
+          } else {
+            svg += `<text x="${(xScale(TOTAL_DAYS) - 4).toFixed(1)}" y="${pad.top + 16}" text-anchor="end" font-size="12" font-weight="700" fill="var(--primary)">渡仏</text>`;
+          }
         }
 
         svg += `<path d="${areaPath}" fill="var(--primary)" opacity="0.10" />`;

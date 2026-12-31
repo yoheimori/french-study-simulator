@@ -866,6 +866,65 @@
       color: var(--warning);
     }
 
+    /* DELF Exam Schedule */
+    .delf-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .delf-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .delf-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--background);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .delf-card[data-primary="true"] {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 6%, var(--background));
+    }
+
+    .delf-timing {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+    }
+
+    .delf-level {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .delf-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+
+    .exam-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--chart-4) 16%, transparent);
+      color: var(--chart-4);
+    }
+
     .footer {
       text-align: center;
       font-size: 12px;
@@ -1169,6 +1228,17 @@
           <div id="b2-tip-box" class="tip-box"></div>
         </section>
 
+        <!-- Recommended DELF Exam Timeline -->
+        <section class="card" aria-label="おすすめDELF受験スケジュール">
+          <div class="card-header" style="border-bottom: 0; padding-bottom: 0;">
+            <div>
+              <h2 class="card-title">おすすめ DELF 受験タイミング（モチベーション＆公式資格）</h2>
+              <p class="muted-text" style="margin-top: 2px;">現在の学習ペースから、各節目に無理なく合格を狙える級と申込・渡仏スケジュールを自動算出します（DELFは生涯有効・仏教育省公式）。</p>
+            </div>
+          </div>
+          <div id="delf-timeline" class="delf-grid"></div>
+        </section>
+
         <!-- Monthly Milestones & Entertainment Sub-materials -->
         <section class="card" aria-label="月別到達基準とおすすめエンタメ副教材">
           <div class="card-header" style="border-bottom: 0; padding-bottom: 0;">
@@ -1393,6 +1463,7 @@
         trackFrStatus: document.getElementById('track-fr-status'),
         trackFrText: document.getElementById('track-fr-text'),
         b2TipBox: document.getElementById('b2-tip-box'),
+        delfTimeline: document.getElementById('delf-timeline'),
         entertainmentUnlocks: document.getElementById('entertainment-unlocks'),
         monthlyPlanList: document.getElementById('monthly-plan-list'),
         roadmapList: document.getElementById('roadmap-list')
@@ -1926,6 +1997,8 @@
           </div>
         `).join('');
 
+        const delfPlan = computeDelfPlan(sim);
+
         let prevStageIdx = -1;
         el.monthlyPlanList.innerHTML = months.map((pt, i) => {
           const prevDay = sim.monthlySeries[i].day;
@@ -1955,6 +2028,10 @@
           const tipText = (stageIdx !== prevStageIdx) ? stage.firstTip : stage.nextTip;
           prevStageIdx = stageIdx;
 
+          const examChip = delfPlan.monthChips[i]
+            ? `<span class="exam-chip">${delfPlan.monthChips[i]}</span>`
+            : '';
+
           const tagsHtml = [
             isNewUnlock ? '<span class="media-tag media-tag-new">★ 新段階解禁</span>' : '',
             ...stage.tags.map((t) => `<span class="media-tag">${t}</span>`)
@@ -1966,6 +2043,7 @@
                 <div class="month-title-group">
                   <span class="month-name">${MONTH_FULL_NAMES[i]}</span>
                   <span class="phase-chip ${inFrance ? 'phase-chip-france' : ''}">${phaseText}</span>
+                  ${examChip}
                 </div>
                 <div class="month-metrics">
                   <span class="cefr-chip">${overallInfo.stageLabel}</span>
@@ -1982,25 +2060,122 @@
         }).join('');
       }
 
+      function computeDelfPlan(sim) {
+        const marInfo = describeCefr(sim.monthlySeries[4].overall); // End of Mar 2030
+        const mayInfo = describeCefr(sim.monthlySeries[6].overall); // End of May 2030 (right before early June exam)
+        const augInfo = describeCefr(sim.atUniEntry.eff);           // End of Aug 2030
+
+        // Step 1: End of March 2030 (High school graduation checkpoint / mock test)
+        let marTarget = 'DELF A1 過去問模試';
+        let marDesc = '開始4ヶ月の中だるみ防止。オンライン講師と過去問を1回通しで解き、基礎文法と発音の現在地を確認します。';
+        if (marInfo.score >= 2.0) {
+          marTarget = 'DELF A2 過去問模試';
+          marDesc = `3月末で${marInfo.stageLabel}ペース。オンライン講師とA2過去問模試（または国内3月期の本番受験）で実力を可視化できます。`;
+        } else if (marInfo.score >= 1.25) {
+          marTarget = 'DELF A1〜A2 過去問模試';
+          marDesc = `3月末で${marInfo.stageLabel}ペース。オンライン講師とA1/A2の模試を実施し、6月の国内本番に向けた弱点（聴解・口頭）を洗い出します。`;
+        }
+
+        // Step 2: Early June 2030 (Domestic Spring DELF session)
+        let junLevel = 'DELF A1';
+        let junShort = 'DELF A1';
+        let junNote = '';
+        if (mayInfo.score >= 3.65) {
+          junLevel = 'DELF B2（本番）';
+          junShort = 'DELF B2';
+          junNote = '渡仏前にB2取得を狙えるハイペースです。';
+        } else if (mayInfo.score >= 2.65) {
+          junLevel = 'DELF B1（本番）';
+          junShort = 'DELF B1';
+          junNote = '6月初旬の国内本番でB1合格を十分に狙えるペースです（確実性重視ならA2選択も可）。';
+        } else if (mayInfo.score >= 1.75) {
+          junLevel = 'DELF A2（本番）';
+          junShort = 'DELF A2';
+          junNote = '8割以上の確度で合格を狙え、渡仏前の強い自信と公式ディプロムになります。';
+        } else {
+          junLevel = 'DELF A1（本番）';
+          junShort = 'DELF A1';
+          junNote = '最初の公式資格として4技能の試験形式に慣れるステップに最適です。';
+        }
+
+        const juneOverlapNote = state.schoolMonths >= 3.0
+          ? ' ※6月渡仏プランは6月第1週末の国内受験→翌週渡仏、または現地での受験をご調整ください。'
+          : ' 例年2月〜4月中旬が申込締切のため早めの確認がおすすめです。';
+
+        // Step 3: Late August 2030 (France Language School completion)
+        let augLevel = 'DELF A2（現地受験）';
+        let augShort = 'DELF A2';
+        let augDesc = '語学学校の修了目標として受験。大学1年次でB1→B2へステップアップする計画です。';
+        if (augInfo.score >= 3.85) {
+          augLevel = 'DELF B2（現地受験）';
+          augShort = 'DELF B2';
+          augDesc = '入学時点で一生有効な「DELF B2」を確保可能。大学授業・3年次アルテルナンス就活の強力な武器になります。';
+        } else if (augInfo.score >= 3.45) {
+          augLevel = 'DELF B1 確実（B2挑戦圏）';
+          augShort = 'DELF B1/B2';
+          augDesc = '8月にB1を確実取得するかB2へ挑戦。仮に見送っても大学1年冬〜春にB2合格が十分狙えます。';
+        } else if (augInfo.score >= 2.7) {
+          augLevel = 'DELF B1（現地受験）';
+          augShort = 'DELF B1';
+          augDesc = '現地生活の自立証明となるB1を取得。大学1年次の秋〜春にDELF B2取得を目指す流れが自然です。';
+        }
+
+        const steps = [
+          {
+            timing: 'Step 1｜2030年3月末（高校卒業）',
+            level: marTarget,
+            meta: `3月末予測：${marInfo.stageLabel}（国内・模試）`,
+            desc: marDesc,
+            primary: false
+          },
+          {
+            timing: 'Step 2｜2030年6月初旬（国内・春季）',
+            level: junLevel,
+            meta: `5月末予測：${mayInfo.stageLabel}｜申込 2〜4月中旬`,
+            desc: `${junNote}${juneOverlapNote}`,
+            primary: true
+          },
+          {
+            timing: state.schoolMonths > 0 ? 'Step 3｜2030年8月末（フランス現地）' : 'Step 3｜2030年8〜11月（入学前後）',
+            level: state.schoolMonths > 0 ? augLevel : `${augShort}（秋期受験目安）`,
+            meta: `入学時予測：${augInfo.stageLabel}（生涯有効資格）`,
+            desc: augDesc,
+            primary: augInfo.score >= 3.85
+          }
+        ];
+
+        const monthChips = {
+          3: `模試目安：${marTarget}`,
+          6: state.schoolMonths >= 3.5 ? `現地DELF目安：${junShort}` : `国内DELF目安：${junShort}`,
+          8: state.schoolMonths > 0 ? `現地DELF目安：${augShort}` : `秋期DELF目安：${augShort}`
+        };
+
+        return { steps, monthChips, junShort, augShort };
+      }
+
+      function renderDelfTimeline(sim) {
+        const plan = computeDelfPlan(sim);
+        el.delfTimeline.innerHTML = plan.steps.map((s) => `
+          <div class="delf-card" data-primary="${s.primary ? 'true' : 'false'}">
+            <div class="delf-timing">${s.timing}</div>
+            <div class="delf-level">${s.level}</div>
+            <div class="delf-meta">${s.meta}</div>
+            <p class="muted-text">${s.desc}</p>
+          </div>
+        `).join('');
+      }
+
       function renderRoadmap(sim) {
         const depInfo = describeCefr(sim.atDeparture.eff);
         const uniInfo = describeCefr(sim.atUniEntry.eff);
-
-        const summerExam =
-          uniInfo.score >= 3.9
-            ? 'DELF B2'
-            : uniInfo.score >= 3.55
-              ? 'DELF B1（B2挑戦圏）'
-              : uniInfo.score >= 2.7
-                ? 'DELF B1'
-                : 'DELF A2';
+        const delfPlan = computeDelfPlan(sim);
 
         const items = [
           {
             phase: 'Phase 1｜2029年12月〜2030年3月（高校卒業前・国内4ヶ月）',
             target: `1日 ${state.preGradHours.toFixed(1)}h × 週${state.daysPerWeek}日`,
             focus: '発音ルール（綴りと音の規則）＋基礎文法（直説法現在・複合過去・半過去・単純未来・代名詞）＋基本語彙1,500語。英語C1を活かし、英語解説の文法書（Grammaire Progressive 等）やAnkiを使うと効率的です。',
-            exam: '目標：3月末で A1完了〜A2入口'
+            exam: `目標：3月末で ${describeCefr(sim.monthlySeries[4].overall).stageLabel}（${delfPlan.steps[0].level}）`
           },
           {
             phase: `Phase 2｜2030年4月〜渡仏前（高校卒業後・国内 / ${sim.dep.postGradRangeText}）`,
@@ -2008,7 +2183,7 @@
             focus: sim.dep.postGradJapanDays > 0
               ? '条件法・接続法・関係代名詞など中級文法の総仕上げと、聴解（RFI Savoirs / InnerFrench）＋オンライン会話（italki等）で「耳と口」を慣らします。渡仏前にA2後半〜B1入口にいると語学学校のクラス分けが有利になります。'
               : '卒業直後の渡仏となるため、3月までにA1後半〜A2基礎文法を一通り終えておくと現地授業の吸収率が大きく上がります。',
-            exam: `渡仏時予測：${depInfo.stageLabel}（春に DELF A2 / 仏検3〜準2級 目安）`
+            exam: `渡仏時予測：${depInfo.stageLabel}（6月初旬に国内 ${delfPlan.junShort} 受験目安）`
           },
           {
             phase: `Phase 3｜${sim.dep.franceSpanText}（フランス現地語学学校）`,
@@ -2016,7 +2191,7 @@
             focus: state.schoolMonths > 0
               ? '午前インテンシブ授業で4技能を総合演習しつつ、午後はカフェ・買い物・ホストファミリーとの会話で即時アウトプット。大学入学前の住居・銀行・生活立ち上げもこの期間に済ませられるのが大きな利点です。'
               : '語学学校を経由しない場合は、直前2〜3ヶ月に国内で集中的にネイティブ会話と聴解（ニュース・講義音声）を強化してください。',
-            exam: `入学時予測：${uniInfo.stageLabel}（8月に ${summerExam} 受験目安）`
+            exam: `入学時予測：${uniInfo.stageLabel}（8月末に現地 ${delfPlan.augShort} 受験目安）`
           }
         ];
 
@@ -2100,6 +2275,7 @@
         renderChart(sim);
         renderSkills(sim.atUniEntry);
         renderTrackAdvice(sim);
+        renderDelfTimeline(sim);
         renderMonthlyEntertainment(sim);
         renderRoadmap(sim);
       }

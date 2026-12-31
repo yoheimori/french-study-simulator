@@ -706,6 +706,166 @@
       margin: 0;
     }
 
+    /* Monthly Milestones & Entertainment */
+    .unlock-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .unlock-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .unlock-card {
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--background);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .unlock-card[data-unlocked="true"] {
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    }
+
+    .unlock-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .unlock-when {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .unlock-card[data-unlocked="false"] .unlock-when {
+      color: var(--muted-foreground);
+    }
+
+    .unlock-req {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .month-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--background);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .month-card[data-in-france="true"] {
+      border-left: 3px solid var(--primary);
+    }
+
+    .month-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .month-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .month-name {
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phase-chip {
+      font-size: 12px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      font-weight: 600;
+    }
+
+    .phase-chip-france {
+      border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+      color: var(--primary);
+    }
+
+    .month-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .cefr-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+    }
+
+    .mini-skills {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted-foreground);
+    }
+
+    .month-goal {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--foreground);
+      margin: 0;
+    }
+
+    .media-box {
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .media-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .media-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--chart-2) 15%, transparent);
+      color: var(--chart-2);
+    }
+
+    .media-tag-new {
+      background: color-mix(in srgb, var(--warning) 18%, transparent);
+      color: var(--warning);
+    }
+
     .footer {
       text-align: center;
       font-size: 12px;
@@ -1009,6 +1169,26 @@
           <div id="b2-tip-box" class="tip-box"></div>
         </section>
 
+        <!-- Monthly Milestones & Entertainment Sub-materials -->
+        <section class="card" aria-label="月別到達基準とおすすめエンタメ副教材">
+          <div class="card-header" style="border-bottom: 0; padding-bottom: 0;">
+            <div>
+              <h2 class="card-title">月別の到達基準＆エンタメ副教材ガイド</h2>
+              <p class="muted-text" style="margin-top: 2px;">各月末の予測レベル（読解・聴解）に合わせて、その時期から楽しめるマンガ・ゲーム・YouTube・アニメ・ドラマを自動表示します。</p>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label" style="font-size: 12px; color: var(--muted-foreground);">エンタメ解禁タイムライン（現在の設定での予測）</div>
+            <div id="entertainment-unlocks" class="unlock-grid"></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label" style="font-size: 12px; color: var(--muted-foreground);">月ごとの到達基準とおすすめ副教材（2029年12月〜2030年8月）</div>
+            <div id="monthly-plan-list" class="stack" style="gap: 10px;"></div>
+          </div>
+        </section>
+
         <!-- Phase Roadmap -->
         <section class="card">
           <h2 class="card-title">フェーズ別おすすめ学習プラン＆資格目安</h2>
@@ -1213,6 +1393,8 @@
         trackFrStatus: document.getElementById('track-fr-status'),
         trackFrText: document.getElementById('track-fr-text'),
         b2TipBox: document.getElementById('b2-tip-box'),
+        entertainmentUnlocks: document.getElementById('entertainment-unlocks'),
+        monthlyPlanList: document.getElementById('monthly-plan-list'),
         roadmapList: document.getElementById('roadmap-list')
       };
 
@@ -1605,9 +1787,213 @@
         el.b2TipBox.innerHTML = tipHtml;
       }
 
+      const MONTH_FULL_NAMES = [
+        '2029年12月', '2030年1月', '2030年2月', '2030年3月',
+        '2030年4月', '2030年5月', '2030年6月', '2030年7月', '2030年8月'
+      ];
+
+      const ENTERTAINMENT_STAGES = [
+        {
+          minScore: 0,
+          goal: '発音ルール（綴りと音の規則）・基本挨拶・直説法現在の基礎固め',
+          tags: ['音楽', 'ゲームUI'],
+          firstTip: '仏語ポップス（Stromae / Orelsan / Angèle）をBGMにして音に慣れる。プレイ済みゲーム（Switch・PC等）のUI言語をフランス語に変更。',
+          nextTip: '引き続き仏語音楽で鼻母音・リエゾンに耳を慣らしつつ、よく遊ぶゲームのメニュー・短いセリフをフランス語で定着させる。'
+        },
+        {
+          minScore: 1.45,
+          goal: '日常の短文理解・基本時制（複合過去・半過去・近接未来）の定着',
+          tags: ['マンガ解禁', '学習Vlog'],
+          firstTip: '既読の日常系日本マンガ仏語版（『よつばと！』『SPY×FAMILY』『高木さん』等）を1日1話。学習者向けYouTube（Piece of French）を仏語字幕で視聴。',
+          nextTip: '日常系マンガ仏語版を継続しつつ、よく出る口語表現（短縮形・話し言葉）を辞書を引きすぎず文脈で拾う練習。'
+        },
+        {
+          minScore: 2.0,
+          goal: '日常のやり取り・簡単な説明や物語の筋を読解／聴解できる',
+          tags: ['少年マンガ', '理系YouTube', 'RPGゲーム'],
+          firstTip: '好きな少年・青年マンガ仏語版（『SLAM DUNK』『ハイキュー!!』『ブルーロック』『鬼滅の刃』等）へ拡大。科学・雑学YouTube（Dr Nozman等）を仏語字幕ONで視聴。',
+          nextTip: 'マンガ仏語版の多読＋趣味・スポーツ・テック系YouTube（5〜10分・仏語字幕）を毎日1本。テキスト送りができるRPGの仏語プレイも効果的。'
+        },
+        {
+          minScore: 2.6,
+          goal: '身近な話題の要点把握・語学学校中級クラス（B1）への橋渡し',
+          tags: ['アニメ吹替解禁', 'BD', 'Podcast'],
+          firstTip: '既視聴の日本アニメを「仏語音声＋仏語字幕」で視聴（ジブリ・進撃・フリーレン等）。Podcast（InnerFrench）や本場のBD（『タンタン』『ペルセポリス』）にも挑戦。',
+          nextTip: '日本アニメ仏語吹替（仏語字幕ON）で話すスピードに慣れつつ、通学・移動中に InnerFrench 等の仏語Podcastを聞き流し。'
+        },
+        {
+          minScore: 3.3,
+          goal: '生活手続きの自立・議論やニュースの大筋理解（B1中盤〜後半）',
+          tags: ['仏ドラマ解禁', '理系解説'],
+          firstTip: 'Netflix等のフランスドラマ（Lupin / Dix pour cent 等）を「仏語音声＋仏語字幕」で開始（Language Reactor併用で英語訳を即確認）。理系解説（ScienceEtonnante / Underscore_）も仏語字幕で視聴。',
+          nextTip: 'フランスドラマ（仏語字幕）で日常スラングや音の脱落（chais pas / y a 等）に慣れ、理系YouTubeで専門語彙も楽しく補強。'
+        },
+        {
+          minScore: 3.9,
+          goal: '大学の理系講義・演習・アルテルナンス面接の土台（B2到達圏）',
+          tags: ['字幕なし挑戦', '仏ドラマ', '専門YouTube'],
+          firstTip: 'アニメ仏語吹替・ニュース・理系YouTube（ScienceEtonnante等）を「字幕なし」で視聴開始。フランスドラマは仏語字幕ありで楽しみながら口語を定着。',
+          nextTip: '字幕なしのアニメ・理系動画の比率を増やし、大学1年次以降の「現地ドラマ字幕なし（B2後半〜C1）」へスムーズにつなげる。'
+        },
+        {
+          minScore: 4.45,
+          goal: '専門講義の聴講・ネイティブ会話への実践対応（B2後半〜C1）',
+          tags: ['ドラマ字幕なし', '現地メディア'],
+          firstTip: 'フランス現地ドラマ・コメディの「字幕なし」視聴に挑戦。現地テック系Podcastや議論番組で、アルテルナンス面接に直結する実践リスニングを仕上げ。',
+          nextTip: '現地ドラマ・映画・ラジオを字幕なしで楽しみつつ、理系分野の専門ニュースやフランス人学生との共通話題を広げる。'
+        }
+      ];
+
+      function getEntertainmentStage(mediaScore) {
+        let idx = 0;
+        for (let i = 0; i < ENTERTAINMENT_STAGES.length; i++) {
+          if (mediaScore >= ENTERTAINMENT_STAGES[i].minScore) idx = i;
+        }
+        return { idx, stage: ENTERTAINMENT_STAGES[idx] };
+      }
+
+      function renderMonthlyEntertainment(sim) {
+        const months = sim.monthlySeries.slice(1); // index 0..8 -> Dec 2029..Aug 2030
+
+        const findUnlockMonth = (predicate) => {
+          for (let i = 0; i < months.length; i++) {
+            const pt = months[i];
+            const readScore = hoursToCefrScore(pt.read);
+            const listenScore = hoursToCefrScore(pt.listen);
+            const overallScore = hoursToCefrScore(pt.overall);
+            if (predicate({ readScore, listenScore, overallScore })) {
+              return MONTH_FULL_NAMES[i];
+            }
+          }
+          return null;
+        };
+
+        const mangaMonth = findUnlockMonth(({ readScore }) => readScore >= 1.5);
+        const ytMonth = findUnlockMonth(({ readScore, listenScore }) => readScore >= 2.0 && listenScore >= 1.75);
+        const animeSubMonth = findUnlockMonth(({ readScore, listenScore }) => readScore >= 2.5 && listenScore >= 2.35);
+        const dramaSubMonth = findUnlockMonth(({ readScore, listenScore }) => readScore >= 3.4 && listenScore >= 3.2);
+        const animeNoSubMonth = findUnlockMonth(({ listenScore }) => listenScore >= 3.95);
+        const dramaNoSubMonth = findUnlockMonth(({ listenScore }) => listenScore >= 4.55);
+
+        const unlockItems = [
+          {
+            title: '仏語音楽・ゲームUI',
+            when: '2029年12月〜',
+            unlocked: true,
+            req: 'A0〜（初日からOK）'
+          },
+          {
+            title: '既読の日本マンガ仏語版',
+            when: mangaMonth ? `${mangaMonth}頃〜` : '入学後（1年秋〜）',
+            unlocked: Boolean(mangaMonth),
+            req: '読解 A1後半〜'
+          },
+          {
+            title: '理系・趣味YouTube（字幕）',
+            when: ytMonth ? `${ytMonth}頃〜` : '入学後（1年秋〜）',
+            unlocked: Boolean(ytMonth),
+            req: '読解・聴解 A2前半〜'
+          },
+          {
+            title: '日本アニメ吹替（仏語字幕）',
+            when: animeSubMonth ? `${animeSubMonth}頃〜` : '入学後（1年秋〜）',
+            unlocked: Boolean(animeSubMonth),
+            req: '聴解 A2後半〜B1'
+          },
+          {
+            title: 'フランスドラマ（仏語字幕）',
+            when: dramaSubMonth ? `${dramaSubMonth}頃〜` : '大学1年冬〜春頃',
+            unlocked: Boolean(dramaSubMonth),
+            req: '聴解 B1後半〜B2'
+          },
+          {
+            title: '字幕なし視聴（アニメ／ドラマ）',
+            when: dramaNoSubMonth
+              ? `${dramaNoSubMonth}頃〜（ドラマも可）`
+              : animeNoSubMonth
+                ? `${animeNoSubMonth}頃〜（アニメ）`
+                : '大学1年後半〜2年頃',
+            unlocked: Boolean(animeNoSubMonth || dramaNoSubMonth),
+            req: 'アニメB2中盤／ドラマB2後半〜C1'
+          }
+        ];
+
+        el.entertainmentUnlocks.innerHTML = unlockItems.map((u) => `
+          <div class="unlock-card" data-unlocked="${u.unlocked ? 'true' : 'false'}">
+            <div class="unlock-title">${u.title}</div>
+            <div class="unlock-when">${u.when}</div>
+            <div class="unlock-req">${u.req}</div>
+          </div>
+        `).join('');
+
+        let prevStageIdx = -1;
+        el.monthlyPlanList.innerHTML = months.map((pt, i) => {
+          const prevDay = sim.monthlySeries[i].day;
+          const isFranceFull = state.schoolMonths > 0 && prevDay >= sim.dep.departureDayIndex;
+          const isFrancePartial = state.schoolMonths > 0 && prevDay < sim.dep.departureDayIndex && pt.day > sim.dep.departureDayIndex;
+          const inFrance = isFranceFull || isFrancePartial;
+
+          let phaseText = '';
+          if (isFranceFull) {
+            phaseText = '現地・語学学校';
+          } else if (isFrancePartial) {
+            phaseText = '中旬から渡仏・語学学校';
+          } else if (i < 4) {
+            phaseText = i === 3 ? '国内・高校卒業' : '国内・卒業前';
+          } else {
+            phaseText = '国内・卒業後';
+          }
+
+          const overallInfo = describeCefr(pt.overall);
+          const readInfo = describeCefr(pt.read);
+          const listenInfo = describeCefr(pt.listen);
+
+          // Weight reading & listening slightly for media readiness (English C1 reading accelerates manga/subs)
+          const mediaScore = Math.max(overallInfo.score, readInfo.score * 0.55 + listenInfo.score * 0.45);
+          const { idx: stageIdx, stage } = getEntertainmentStage(mediaScore);
+          const isNewUnlock = stageIdx > prevStageIdx && stageIdx > 0;
+          const tipText = (stageIdx !== prevStageIdx) ? stage.firstTip : stage.nextTip;
+          prevStageIdx = stageIdx;
+
+          const tagsHtml = [
+            isNewUnlock ? '<span class="media-tag media-tag-new">★ 新段階解禁</span>' : '',
+            ...stage.tags.map((t) => `<span class="media-tag">${t}</span>`)
+          ].join('');
+
+          return `
+            <div class="month-card" data-in-france="${inFrance ? 'true' : 'false'}">
+              <div class="month-header">
+                <div class="month-title-group">
+                  <span class="month-name">${MONTH_FULL_NAMES[i]}</span>
+                  <span class="phase-chip ${inFrance ? 'phase-chip-france' : ''}">${phaseText}</span>
+                </div>
+                <div class="month-metrics">
+                  <span class="cefr-chip">${overallInfo.stageLabel}</span>
+                  <span class="mini-skills">累計 ${Math.round(pt.raw)}h｜読 ${readInfo.shortCode} / 聴 ${listenInfo.shortCode}</span>
+                </div>
+              </div>
+              <p class="month-goal">到達基準：${stage.goal}</p>
+              <div class="media-box">
+                <div class="media-tags">${tagsHtml}</div>
+                <p class="muted-text">${tipText}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
       function renderRoadmap(sim) {
         const depInfo = describeCefr(sim.atDeparture.eff);
         const uniInfo = describeCefr(sim.atUniEntry.eff);
+
+        const summerExam =
+          uniInfo.score >= 3.9
+            ? 'DELF B2'
+            : uniInfo.score >= 3.55
+              ? 'DELF B1（B2挑戦圏）'
+              : uniInfo.score >= 2.7
+                ? 'DELF B1'
+                : 'DELF A2';
 
         const items = [
           {
@@ -1630,7 +2016,7 @@
             focus: state.schoolMonths > 0
               ? '午前インテンシブ授業で4技能を総合演習しつつ、午後はカフェ・買い物・ホストファミリーとの会話で即時アウトプット。大学入学前の住居・銀行・生活立ち上げもこの期間に済ませられるのが大きな利点です。'
               : '語学学校を経由しない場合は、直前2〜3ヶ月に国内で集中的にネイティブ会話と聴解（ニュース・講義音声）を強化してください。',
-            exam: `入学時予測：${uniInfo.stageLabel}（8月に DELF ${uniInfo.score >= 3.7 ? 'B2' : uniInfo.score >= 2.7 ? 'B1' : 'A2'} 受験目安）`
+            exam: `入学時予測：${uniInfo.stageLabel}（8月に ${summerExam} 受験目安）`
           }
         ];
 
@@ -1714,6 +2100,7 @@
         renderChart(sim);
         renderSkills(sim.atUniEntry);
         renderTrackAdvice(sim);
+        renderMonthlyEntertainment(sim);
         renderRoadmap(sim);
       }
 
